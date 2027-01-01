@@ -28,7 +28,8 @@ header {
   justify-content: space-between;
   padding: 18px 22px 10px;
 }
-h1 { margin: 2px 0 0; font-size: clamp(20px, 3vw, 30px); }
+h1 { margin: 2px 0 0; }
+.brand-logo { display: block; width: min(150px, 42vw); height: auto; }
 .eyebrow { margin: 0; color: #91a1bd; font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; }
 button { cursor: pointer; }
 .icon-button, .composer button {
