@@ -54,9 +54,26 @@ Keep API keys in Cloud Run variables or Secret Manager; never commit them.
 Because the app is public, apply API quotas and billing alerts to your Google
 AI/Search keys.
 
+## Android app / Google Play
+
+The `android/` directory contains an Android WebView app for AV'S AI. Deploy
+the site to Cloud Run first, then add this line to `android/gradle.properties`
+with your service URL:
+
+```properties
+webAppUrl=https://YOUR-CLOUD-RUN-SERVICE.run.app
+```
+
+Open `android/` in Android Studio, sync, and use
+**Build → Generate Signed Bundle / APK** to create an Android App Bundle.
+Create and keep the upload key private; it is not included here.
+
+Upload the signed `.aab` in Play Console and complete the store listing,
+content rating, privacy policy, and testing requirements. Google assigns the
+Play Store link after review and publication.
+
 ## API
 
 - `POST /api/chat` with `{ "message": "..." }`
 - `POST /api/analyze` with `{ "kind": "image"|"video", "mimeType": "...", "data": "base64" }`
 - `POST /api/search` with `{ "query": "..." }`
-The AV's AI Link — an all-in-one Google AI app for chat, image/video analysis, search, and voice.

@@ -98,7 +98,12 @@ composer.addEventListener("submit", async (event) => {
 });
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (SpeechRecognition) {
+if (window.AndroidSpeech) {
+  window.onAndroidSpeechResult = (transcript) => {
+    prompt.value = transcript;
+  };
+  voiceToggle.addEventListener("click", () => window.AndroidSpeech.start());
+} else if (SpeechRecognition) {
   const recognition = new SpeechRecognition();
   recognition.continuous = false;
   recognition.interimResults = true;

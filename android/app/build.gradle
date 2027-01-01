@@ -1,0 +1,26 @@
+plugins {
+    id "com.android.application"
+}
+
+def configuredWebAppUrl = providers.gradleProperty("webAppUrl").getOrElse("")
+def escapedWebAppUrl = configuredWebAppUrl
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+
+android {
+    namespace "com.venkatta2022prog.avsai"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.venkatta2022prog.avsai"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "WEB_APP_URL", "\"${escapedWebAppUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
