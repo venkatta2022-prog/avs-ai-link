@@ -97,5 +97,5 @@ app.post("/api/search", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`THE AV'S AI LINK running at http://localhost:${PORT}`);
+  console.log(`AV'S AI running at http://localhost:${PORT}`);
 });

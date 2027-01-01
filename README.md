@@ -1,6 +1,6 @@
 <div align="center">
 
-# THE AV'S AI LINK
+# AV'S AI
 
 An all-in-one Google AI starter that combines Gemini chat, image and video analysis,
 Google Custom Search, and browser voice input.
