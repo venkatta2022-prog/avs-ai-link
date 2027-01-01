@@ -35,15 +35,24 @@ Configure these environment variables:
 
 Without search credentials, the app still works as a Gemini chat and multimodal assistant.
 
-## Deploy to Railway
+## Deploy to Google Cloud Run
 
-1. Create a Railway project from this GitHub repository.
-2. Set `GEMINI_API_KEY` in the service variables. Add `GOOGLE_API_KEY` and
-   `GOOGLE_CX` to enable web search.
-3. In the service's **Networking** settings, generate a public domain.
+1. Install and initialize the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
+   and select a Google Cloud project with billing enabled.
+2. From the repository directory, deploy the app:
 
-Railway builds the Node app and starts it with `npm start`. The API keys stay
-in Railway's service variables; do not commit them to the repository.
+   ```bash
+   gcloud run deploy avs-ai --source . --region us-central1 --allow-unauthenticated
+   ```
+
+3. In Google Cloud Console, open the deployed Cloud Run service and add
+   `GEMINI_API_KEY` under **Edit and deploy new revision → Variables & Secrets**.
+   Add `GOOGLE_API_KEY` and `GOOGLE_CX` there to enable web search.
+4. The service URL shown in Cloud Run is the public app link.
+
+Keep API keys in Cloud Run variables or Secret Manager; never commit them.
+Because the app is public, apply API quotas and billing alerts to your Google
+AI/Search keys.
 
 ## API
 
