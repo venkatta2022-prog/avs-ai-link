@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE AV'S AI LINK</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Google AI workspace</p>
+          <h1>THE AV'S AI LINK</h1>
+        </div>
+        <button id="voiceToggle" class="icon-button" title="Start voice input">MIC</button>
+      </header>
+      <nav class="tabs" aria-label="AI tools">
+        <button class="tab active" data-mode="chat">Chat</button>
+        <button class="tab" data-mode="image">Image</button>
+        <button class="tab" data-mode="video">Video</button>
+        <button class="tab" data-mode="search">Search</button>
+      </nav>
+      <section id="messages" class="messages" aria-live="polite">
+        <article class="message assistant">Hello. Ask me anything, search the web, or upload an image or video.</article>
+      </section>
+      <section id="filePanel" class="file-panel hidden">
+        <input id="fileInput" type="file" accept="image/*" />
+        <p id="fileHelp"></p>
+      </section>
+      <form id="composer" class="composer">
+        <textarea id="prompt" rows="1" placeholder="Ask the AI..." aria-label="Prompt"></textarea>
+        <button id="speakButton" type="button" title="Read response aloud">SPEAK</button>
+        <button class="send" type="submit">Send</button>
+      </form>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
