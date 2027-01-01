@@ -35,6 +35,16 @@ Configure these environment variables:
 
 Without search credentials, the app still works as a Gemini chat and multimodal assistant.
 
+## Deploy to Railway
+
+1. Create a Railway project from this GitHub repository.
+2. Set `GEMINI_API_KEY` in the service variables. Add `GOOGLE_API_KEY` and
+   `GOOGLE_CX` to enable web search.
+3. In the service's **Networking** settings, generate a public domain.
+
+Railway builds the Node app and starts it with `npm start`. The API keys stay
+in Railway's service variables; do not commit them to the repository.
+
 ## API
 
 - `POST /api/chat` with `{ "message": "..." }`
